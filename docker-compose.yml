@@ -1,0 +1,28 @@
+version: '3'
+
+services:
+  # Nombre del servicio de tu aplicación
+  angular-frontend:
+    # 1. Instrucción para construir la imagen usando el Dockerfile en este directorio
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    # 2. Nombre fijo para el contenedor
+    container_name: angular-app-produccion
+    
+    # 3. Mapeo de puertos: Host:Contenedor (8080 en tu máquina -> 80 del contenedor)
+    ports:
+      - "8080:80"
+    
+    # 4. Conexión a la red interna
+    networks:
+      - red_app
+    
+    # 5. Reinicia si el contenedor falla
+    restart: always
+
+# Definición de la red (para que Compose la cree y la use)
+networks:
+  red_app:
+    driver: bridge
